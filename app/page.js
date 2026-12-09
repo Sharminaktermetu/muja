@@ -12,10 +12,10 @@ const PHONE = "01334766165";
 const WHATSAPP = "8801334766165";
 
 const GALLERY = [
-  ["/images/muja.jpeg", "রাতের ইবাদতে পা থাকুক উষ্ণ"],
-  ["/images/parent1.png", "পাশের চেইন — পরা ও খোলা সহজ"],
-  ["/images/product.png", "সফরে লোফারের সাথে মানানসই"],
-  ["/images/product2.png", "মসজিদে যাওয়ার পথে আরামের সঙ্গী"],
+  ["/images/1st.jpeg", "রাতের ইবাদতে পা থাকুক উষ্ণ"],
+  ["/images/parent3.png", "পাশের চেইন — পরা ও খোলা সহজ"],
+  ["/images/product.jpeg", "সফরে লোফারের সাথে মানানসই"],
+  ["/images/2nd.jpeg", "মসজিদে যাওয়ার পথে আরামের সঙ্গী"],
 ];
 
 const BENEFITS = [
@@ -306,7 +306,7 @@ console.log("Order created:", data.data);
           <a href="#" className="flex items-center gap-2">
             <span>
               <span className="block text-xl font-black tracking-tight">
-                <img src="/images/logo.jpeg" width={60} height={60} />
+                <img src="/images/logo.png" width={60} height={60} />
               </span>
               <span className="block text-[9px] font-bold tracking-[.22em] text-gray-400">
                 EVERYDAY COMFORT
@@ -1000,7 +1000,7 @@ console.log("Order created:", data.data);
       <footer className="bg-[#191919] px-5 pb-28 pt-12 text-white md:px-8 md:pb-12">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
           <div>
-            <Image src={"/images/bgremove.png"} alt="" width={80} height={80}/>
+            <Image src={"/images/white-logo.png"} alt="" width={80} height={80}/>
             <p className="mt-2 text-xs text-white/40">
               Everyday comfort, everyday style.
             </p>
