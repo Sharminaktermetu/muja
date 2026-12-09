@@ -399,7 +399,7 @@ console.log("Order created:", data.data);
                   মাত্র শুরু
                 </p>
                 <p className="text-3xl font-black text-[#191919]">
-                  690 <span className="text-lg text-orange-600">৳</span>
+                  470 <span className="text-lg text-orange-600">৳</span>
                 </p>
               </div>
             </div>

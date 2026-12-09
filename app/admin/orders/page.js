@@ -236,7 +236,8 @@ export default function AdminOrdersPage() {
                   <tr>
                     <th className="px-5 py-4">Order ID</th>
                     <th className="px-5 py-4">Customer</th>
-                    <th className="px-5 py-4">Total</th>
+                    <th className="px-5 py-4">Phone</th>
+                    {/* <th className="px-5 py-4">Total</th> */}
                     <th className="px-5 py-4">Date</th>
                     <th className="px-5 py-4">Status</th>
                     <th className="px-5 py-4">Actions</th>
@@ -263,9 +264,9 @@ export default function AdminOrdersPage() {
                         
                       </td>
 
-                      <td className="px-5 py-4 font-semibold">
+                      {/* <td className="px-5 py-4 font-semibold">
                         ৳{order.total?.toLocaleString("en-BD")}
-                      </td>
+                      </td> */}
 
                       <td className="px-5 py-4 text-slate-500">
                         {formatDate(order.createdAt)}
