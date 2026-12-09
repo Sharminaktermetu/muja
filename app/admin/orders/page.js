@@ -254,9 +254,13 @@ export default function AdminOrdersPage() {
                         <p className="font-semibold text-slate-800">
                           {order.customer?.name}
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">
+                        
+                      </td>
+                      <td className="px-5 py-4">
+                        <p className="font-semibold text-slate-800">
                           {order.customer?.phone}
                         </p>
+                        
                       </td>
 
                       <td className="px-5 py-4 font-semibold">

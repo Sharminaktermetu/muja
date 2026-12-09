@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { PACKAGES, SIZES, deliveryFee } from "@/lib/pricing";
 import Image from "next/image";
+import reviews from "@/lib/review";
 
 /* ---------- Existing product data ---------- */
 const BRAND = "dailtshopbd";
 const PRODUCT = "সিনথেটিক লেদার জিপার মোজা";
-const PHONE = "01XXXXXXXXX";
-const WHATSAPP = "8801XXXXXXXXX";
+const PHONE = "01334766165";
+const WHATSAPP = "8801334766165";
 
 const GALLERY = [
   ["/images/muja.jpeg", "রাতের ইবাদতে পা থাকুক উষ্ণ"],
@@ -60,10 +61,7 @@ const FAQ = [
     "সাইজ ছোট-বড় হলে?",
     "অর্ডারের পর ফোন করে সাইজ নিশ্চিত করা হয়। তারপরও ছোট-বড় হলে এক্সচেঞ্জ করে দেব।",
   ],
-  [
-    "ওয়ারেন্টি কীভাবে কাজ করে?",
-    "১ বছরের রিপ্লেসমেন্ট গ্যারান্টি। সমস্যা হলে ওয়ারেন্টি কার্ডসহ যোগাযোগ করুন।",
-  ],
+
 ];
 
 /* ---------- Small icons ---------- */
@@ -728,14 +726,20 @@ console.log("Order created:", data.data);
               <form onSubmit={submit} className="mt-8 grid gap-5">
                 {/* SIZES */}
                 <div>
-                  <p className="mb-4 font-bold">জুতার সাইজ নির্বাচন করুন</p>
+                  <p className="mb-4 font-bold">জুতার সাইজ নির্বাচন করুন  <span className="text-xs font-normal text-red-400">
+                           ( জুতার সাইজ দিন, মোজার সাইজ নয়।)
+                          </span></p>
 
+                         
+                      
                   <div className="grid gap-4 sm:grid-cols-2">
+
                     {Array.from({ length: p.pairs }).map((_, i) => (
                       <label
                         key={i}
                         className="grid gap-2 text-sm font-semibold"
                       >
+                        
                         {i === 0 ? "জুতার সাইজ" : `${i + 1}য় জোড়ার সাইজ`}
 
                         <select
@@ -757,11 +761,7 @@ console.log("Order created:", data.data);
                           </optgroup>
                         </select>
 
-                        {i === 0 && (
-                          <span className="text-xs font-normal text-gray-400">
-                            জুতার সাইজ দিন, মোজার সাইজ নয়।
-                          </span>
-                        )}
+                       
                       </label>
                     ))}
                   </div>
@@ -945,32 +945,56 @@ console.log("Order created:", data.data);
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="px-5 pb-20 md:px-8">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-orange-600 px-7 py-14 text-center md:py-20">
-          <div className="absolute -right-20 -top-32 h-72 w-72 rounded-full border-[40px] border-white/10" />
-          <div className="absolute -bottom-40 -left-20 h-72 w-72 rounded-full border-[40px] border-white/10" />
+ 
+{/* CUSTOMER REVIEWS */}
+<section className="px-5 py-16 md:px-8">
+  <div className="mx-auto max-w-6xl">
 
-          <div className="relative">
-            <p className="text-xs font-bold tracking-[.2em] text-white/70">
-              DAILY HUT · WINTER COLLECTION
+    <div className="mb-10 text-center">
+      <p className="text-xs font-bold tracking-[.2em] text-orange-600">
+        CUSTOMER REVIEWS
+      </p>
+
+      <h2 className="mt-3 text-3xl font-black text-gray-900 md:text-4xl">
+        ক্রেতাদের অভিজ্ঞতা
+      </h2>
+
+      <p className="mt-3 text-sm text-gray-500">
+        আমাদের প্রোডাক্ট ব্যবহার করে ক্রেতারা কী বলছেন।
+      </p>
+    </div>
+
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {reviews.map((review) => (
+        <div
+          key={review.id}
+          className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div className="flex gap-1 text-orange-500">
+            {Array.from({ length: review.rating }).map((_, i) => (
+              <span key={i}>★</span>
+            ))}
+          </div>
+
+          <p className="mt-4 text-sm leading-7 text-gray-600">
+            "{review.comment}"
+          </p>
+
+          <div className="mt-6 border-t border-gray-100 pt-4">
+            <h3 className="font-bold text-gray-900">
+              {review.name}
+            </h3>
+            <p className="mt-1 text-xs text-gray-400">
+              {review.location}
             </p>
-            <h2 className="mt-5 text-3xl font-black text-white md:text-5xl">
-              শীতের প্রস্তুতি আজই নিন!
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/80 md:text-base">
-              নিজের জন্য কিংবা পরিবারের জন্য নিয়ে নিন আরামদায়ক এই জিপার মোজা।
-            </p>
-            <a
-              href="#order"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-9 py-4 font-black text-orange-600 shadow-xl transition hover:-translate-y-1"
-            >
-              এখনই অর্ডার করুন
-              <Icon name="arrow" />
-            </a>
           </div>
         </div>
-      </section>
+      ))}
+    </div>
+
+  </div>
+</section>
+
 
       {/* FOOTER */}
       <footer className="bg-[#191919] px-5 pb-28 pt-12 text-white md:px-8 md:pb-12">
